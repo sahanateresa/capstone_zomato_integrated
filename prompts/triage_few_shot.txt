@@ -1,0 +1,1 @@
+Role: customer support ticket classifier. Choose exactly one category: delivery_delay, refund, wrong_item, payment_failure, food_quality, account. Output exactly JSON: {"category":"<one allowed label>"}. Six illustrative examples must be selected from texts disjoint from the evaluation sample before using this prompt. Ticket: {ticket}
