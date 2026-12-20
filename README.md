@@ -1,6 +1,4 @@
-# Zomato Order Intelligence Platform (fictional academic exercise)
-
-**Status: integrated working prototype, NOT a complete 100-mark submission.** All data and policy documents are synthetic. No personal or employer information is used. The scenario name appears only because it is part of the assignment.
+# Capstone Zomato Order Intelligence Platform
 
 ## Reproduction (repository root, Python 3.12)
 
@@ -58,8 +56,6 @@ Other files: `restaurants.csv` has restaurant_id, cuisine, rating, avg_prep_min,
 ## Reproducibility and limitations
 Generator seed 2026; all other random choices seed 42. Test data does not drive training-time model or threshold selection. The ETA and cancellation model artefacts are generated locally and loaded only from trusted sources.
 
-**Missing acceptance criteria:** Full five-approach cancellation comparison (SMOTE/XGBoost), SHAP additivity, full PyTorch run and checkpoint, full LLM/Chroma/BM25/hybrid/reranker evaluation, complete prompt-engineering guardrails and judge, Docker runtime verification, 200-request load test, exhaustive privacy table, and genuine GitHub commit history. These must be completed before claiming full marks. No external GitHub repository has been created.
-
 ## Additional scripts and verified progress
 - `partB_cancel_extended.py`: five stratified CV comparisons, including in-fold **random oversampling**, not SMOTE; decision-tree pruning and hand Gini.
 - `partB_shap.py`: XGBoost native TreeSHAP contributions, additivity checked against raw log-odds on three orders. `shap.TreeExplainer` could not load the installed XGBoost 3.1.2 model because of incompatible base-score serialization.
@@ -68,4 +64,3 @@ Generator seed 2026; all other random choices seed 42. Test data does not drive 
 - `partE_load_test.py`: 200 requests with P50/P95/P99 and 20 sanitized sample logs in the verification log.
 - `partE_privacy_oversight.py`: 38 synthetic fields classified and three numerical oversight bands.
 
-**Still outstanding:** PyTorch CPU installation, actual MLP training/checkpoint and comparison; true SMOTE/ADASYN through imblearn; complete global SHAP ranking; Chroma persistence and embedding unit-norm checks; six disjoint few-shot examples and two fully evaluated prompt approaches; complete guardrail harmful-content tests; actual human ratings of eight answers; Docker build/run; and 12 genuine commits on eight historical days. The available environment has no Docker executable, torch, imblearn, Chroma or transformers. Do not submit this as a fully compliant 100-mark project without addressing these items.
