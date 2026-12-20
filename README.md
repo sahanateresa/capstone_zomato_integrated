@@ -19,7 +19,7 @@ PYTHONPATH=. python mlops/pipeline_gates.py --inject-constant
 PYTHONPATH=. uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Optional PyTorch stage: `PYTHONPATH=. python scripts/partB_neural.py` after installing a compatible CPU-only torch package. **Not run in the build environment; `models/cancel_mlp.pt` is absent.**
+Optional PyTorch stage: `PYTHONPATH=. python scripts/partB_neural.py` after installing a compatible CPU-only torch package. 
 
 ## Files
 - `data/`: generator, six CSVs, two JSONs, splits, out-of-scope questions.
@@ -30,6 +30,7 @@ Optional PyTorch stage: `PYTHONPATH=. python scripts/partB_neural.py` after inst
 - `mlops/`: monitoring, drift and gates.
 - `reports/`, `docs/`: actual computed reports, model cards and verification.
 - `prompts/`: prompt templates for future LLM extension.
+- `docs/`: verification logs, cards.
 
 ## Data dictionary
 | orders.csv column | Meaning |
